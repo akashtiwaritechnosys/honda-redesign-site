@@ -14,41 +14,33 @@
       href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
       rel="stylesheet"
     />
+    <link rel="stylesheet" href="CSS/common-css.css" />
     <style>
-
-      *,
-      *::before,
-      *::after {
-        box-sizing: border-box;
-      }
-
-      html,
-      body {
-        margin: 0;
-        min-height: 100%;
-        background-color: #ffffff;
-        font-family:
-          "Neue Haas Grotesk Display Pro", "Helvetica Neue", Helvetica, Arial,
-          sans-serif;
-        -webkit-font-smoothing: antialiased;
-        -moz-osx-font-smoothing: grayscale;
-      }
       .top-bar {
         width: 100%;
         height: 40px;
         background-color: #000;
         color: #fff;
       }
-      a,
-      button {
-        font-family: inherit;
+      .honda-nav-section,
+      .honda-drawer {
+        font-family: var(--honda-font-family);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .honda-nav-section a,
+      .honda-nav-section button,
+      .honda-drawer a,
+      .honda-drawer button,
+      .honda-drawer input {
+        font-family: var(--honda-font-family);
       }
 
       /* Header Bar */
       .honda-header {
         height: 65px;
         background-color: #ffffff;
-        padding: 0 clamp(16px, 3.3vw, 28px);
         box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
         z-index: 1030;
       }
@@ -100,9 +92,12 @@
         white-space: nowrap;
         line-height: 1;
       }
-      /* .header-logo img{
-        width: 320px;
-      } */
+      .header-logo img {
+        display: block;
+        width: auto;
+        max-width: 300px;
+        height: auto;
+      }
 
       .brand-honda {
         display: flex;
@@ -143,6 +138,40 @@
         bottom: 0;
         width: 340px;
         height: calc(100dvh - 40px);
+      }
+
+      [dir="rtl"] .honda-drawer.offcanvas-start {
+        right: 0;
+        left: auto;
+        transform: translateX(100%);
+      }
+
+      [dir="rtl"] .honda-drawer.offcanvas-end {
+        left: 0;
+        right: auto;
+        transform: translateX(-100%);
+      }
+
+      [dir="rtl"] .honda-drawer.offcanvas-start.showing,
+      [dir="rtl"] .honda-drawer.offcanvas-start.show:not(.hiding),
+      [dir="rtl"] .honda-drawer.offcanvas-end.showing,
+      [dir="rtl"] .honda-drawer.offcanvas-end.show:not(.hiding) {
+        transform: none;
+      }
+
+      [dir="rtl"] .header-trigger,
+      [dir="rtl"] .drawer-heading,
+      [dir="rtl"] .drawer-primary-list a,
+      [dir="rtl"] .drawer-region {
+        letter-spacing: 0;
+      }
+
+      .drawer-align-start {
+        text-align: start;
+      }
+
+      .drawer-align-end {
+        text-align: end;
       }
 
       .honda-drawer-body {
@@ -291,14 +320,18 @@
         width: 55%;
         height: 1px;
         background-color: #ebebeb;
-        margin: 30px 0;
+        margin-block: 30px;
+        margin-inline-start: 0;
+        margin-inline-end: auto;
       }
 
       .drawer-divider-right {
         width: 60%;
         height: 1.3px;
         background-color: #ebebeb;
-        margin: 30px 0 30px auto;
+        margin-block: 30px;
+        margin-inline-start: auto;
+        margin-inline-end: 0;
       }
 
       .drawer-small-list {
@@ -416,7 +449,7 @@
         border: 0;
         background: transparent;
         padding: 0;
-        text-align: left;
+        text-align: start;
         font-size: 14px;
         font-weight: 400;
         line-height: 1.35;
@@ -454,7 +487,11 @@
       /* Mobile */
       @media (max-width: 575.98px) {
         .honda-header {
-          padding: 0 14px;
+          height: 60px;
+        }
+
+        .header-logo img {
+          max-width: 124px;
         }
 
         .header-trigger {
@@ -492,12 +529,23 @@
           font-size: 14px;
         }
       }
+
+      /* Narrow Mobile */
+      @media (max-width: 379.98px) {
+        .header-logo img {
+          max-width: 108px;
+        }
+
+        .header-right {
+          gap: 10px;
+        }
+      }
     </style>
   </head>
   <body>
-    <section class="sticky-top">
+    <section class="honda-nav-section sticky-top">
       <div class="top-bar"></div>
-      <header class="honda-header">
+      <header class="honda-header container-space">
         <div
           class="d-flex align-items-center justify-content-between position-relative h-100"
         >
@@ -515,6 +563,10 @@
             href="#"
             class="header-logo position-absolute start-50 translate-middle-x d-inline-flex align-items-center text-decoration-none"
           >
+            <!-- <picture>
+              <source media="(max-width: 575.98px)" srcset="./imgs/small-logo.svg" />
+              <img src="./imgs/logo.svg" alt="Honda" />
+            </picture> -->
             <img src="./imgs/small-logo.svg" alt="Honda" />
           </a>
 
@@ -540,7 +592,7 @@
       id="productDrawer"
       aria-labelledby="productDrawerLabel"
     >
-      <div class="honda-drawer-body">
+      <div class="honda-drawer-body drawer-align-start">
         <div
           class="drawer-header-row d-flex align-items-center justify-content-between"
         >
@@ -604,7 +656,7 @@
       id="mainMenuDrawer"
       aria-labelledby="mainMenuDrawerLabel"
     >
-      <div class="honda-drawer-body text-end">
+      <div class="honda-drawer-body drawer-align-end">
         <div
           class="drawer-header-row d-flex align-items-center justify-content-between"
         >
@@ -633,7 +685,7 @@
         </div>
 
         <nav class="drawer-scroll-content" aria-label="Main navigation">
-          <ul class="list-unstyled text-end drawer-primary-list mb-0">
+          <ul class="list-unstyled drawer-align-end drawer-primary-list mb-0">
             <li><a href="#automobiles">Automobiles</a></li>
             <li><a href="#motorcycles">Motorcycles</a></li>
             <li><a href="#power-products">Power Products</a></li>
@@ -641,7 +693,9 @@
           </ul>
 
           <div class="drawer-secondary-section">
-            <ul class="list-unstyled text-end drawer-secondary-list mb-0">
+            <ul
+              class="list-unstyled drawer-align-end drawer-secondary-list mb-0"
+            >
               <li><a href="#about">About</a></li>
               <li><a href="#safety-technology">Safety &amp; Technology</a></li>
               <li>
@@ -652,9 +706,9 @@
 
           <div class="drawer-divider-right" aria-hidden="true"></div>
 
-          <div class="drawer-viewed-section text-end">
+          <div class="drawer-viewed-section drawer-align-end">
             <div class="drawer-section-label">Previously Viewed</div>
-            <ul class="list-unstyled text-end drawer-small-list mb-0">
+            <ul class="list-unstyled drawer-align-end drawer-small-list mb-0">
               <li><a href="#honda-zr-v">Honda Zr-V</a></li>
               <li><a href="#marine">Marine</a></li>
               <li><a href="#automobiles-viewed">Automobiles</a></li>
@@ -663,14 +717,14 @@
 
           <div class="drawer-divider-right" aria-hidden="true"></div>
 
-          <ul class="list-unstyled text-end drawer-small-list mb-0">
+          <ul class="list-unstyled drawer-align-end drawer-small-list mb-0">
             <li><a href="#store-locator">Store Locator</a></li>
             <li><a href="#contact-us">Contact Us</a></li>
             <li><a href="#linkedin">LinkedIn</a></li>
             <li><a href="#instagram">Instagram</a></li>
           </ul>
 
-          <div class="text-end mt-3">
+          <div class="drawer-align-end mt-3">
             <button
               type="button"
               id="openCountryDrawer"
@@ -736,7 +790,13 @@
 
         <ul class="list-unstyled country-list" id="countryList">
           <li>
-            <button type="button" class="country-item active" aria-current="true">UAE</button>
+            <button
+              type="button"
+              class="country-item active"
+              aria-current="true"
+            >
+              UAE
+            </button>
           </li>
           <li><button type="button" class="country-item">Bahrain</button></li>
           <li><button type="button" class="country-item">Benin</button></li>
@@ -748,7 +808,9 @@
           <li><button type="button" class="country-item">Morocco</button></li>
           <li><button type="button" class="country-item">Oman</button></li>
           <li><button type="button" class="country-item">Qatar</button></li>
-          <li><button type="button" class="country-item">Saudi Arabia</button></li>
+          <li>
+            <button type="button" class="country-item">Saudi Arabia</button>
+          </li>
           <li><button type="button" class="country-item">Tunisia</button></li>
         </ul>
 
@@ -787,8 +849,12 @@
         const countryDrawer = document.getElementById("countryDrawer");
         const openCountryBtn = document.getElementById("openCountryDrawer");
         const countrySearch = document.getElementById("countrySearch");
-        const countryItems = document.querySelectorAll("#countryList .country-item");
-        const selectedCountryLabel = document.getElementById("selectedCountryLabel");
+        const countryItems = document.querySelectorAll(
+          "#countryList .country-item",
+        );
+        const selectedCountryLabel = document.getElementById(
+          "selectedCountryLabel",
+        );
         const mainDrawers = [productDrawer, mainMenuDrawer];
 
         const filterCountries = (query) => {

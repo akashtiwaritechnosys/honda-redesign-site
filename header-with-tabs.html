@@ -1,0 +1,1026 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Honda Header Tabs</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/common-css.css" />
+    <style>
+      .top-bar {
+        width: 100%;
+        height: 40px;
+        background-color: #000;
+        color: #fff;
+      }
+      .honda-nav-section,
+      .header-tabs,
+      .honda-drawer {
+        font-family: var(--honda-font-family);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .honda-nav-section a,
+      .honda-nav-section button,
+      .header-tabs a,
+      .honda-drawer a,
+      .honda-drawer button,
+      .honda-drawer input {
+        font-family: var(--honda-font-family);
+      }
+
+      /* Header Bar */
+      .honda-header {
+        height: 65px;
+        background-color: #ffffff;
+        box-shadow: none;
+        z-index: 1030;
+      }
+
+      .header-trigger {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 8px 0;
+        margin: 0;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1.2;
+        color: #000;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      .header-trigger:hover,
+      .header-trigger:focus-visible {
+        opacity: 0.65;
+        outline: none;
+      }
+
+      .header-right {
+        gap: clamp(14px, 2.8vw, 32px);
+      }
+
+      .header-lang {
+        font-size: 14px;
+        font-weight: 500;
+        line-height: 1.2;
+        color: #555555;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+      }
+
+      .header-lang:hover,
+      .header-lang:focus-visible {
+        opacity: 0.65;
+        outline: none;
+      }
+
+      /* Brand Lockup */
+      .header-logo {
+        white-space: nowrap;
+        line-height: 1;
+      }
+      .header-logo img {
+        display: block;
+        width: auto;
+        max-width: 300px;
+        height: auto;
+      }
+
+      .brand-honda {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+      .brand-slogan {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+      }
+
+      /* Backdrop */
+      .offcanvas-backdrop {
+        background-color: #424242;
+        z-index: 1040;
+      }
+
+      .offcanvas-backdrop.show {
+        opacity: 0.88;
+      }
+
+      /* Offcanvas Drawers */
+      .honda-drawer {
+        top: 40px;
+        width: 340px;
+        max-width: 77vw;
+        height: calc(100dvh - 40px);
+        background-color: #ffffff;
+        border: 0 !important;
+        box-shadow: none;
+        z-index: 1045;
+      }
+
+      .honda-drawer.offcanvas-start,
+      .honda-drawer.offcanvas-end {
+        top: 40px;
+        bottom: 0;
+        width: 340px;
+        height: calc(100dvh - 40px);
+      }
+
+      [dir="rtl"] .honda-drawer.offcanvas-start {
+        right: 0;
+        left: auto;
+        transform: translateX(100%);
+      }
+
+      [dir="rtl"] .honda-drawer.offcanvas-end {
+        left: 0;
+        right: auto;
+        transform: translateX(-100%);
+      }
+
+      [dir="rtl"] .honda-drawer.offcanvas-start.showing,
+      [dir="rtl"] .honda-drawer.offcanvas-start.show:not(.hiding),
+      [dir="rtl"] .honda-drawer.offcanvas-end.showing,
+      [dir="rtl"] .honda-drawer.offcanvas-end.show:not(.hiding) {
+        transform: none;
+      }
+
+      [dir="rtl"] .header-trigger,
+      [dir="rtl"] .drawer-heading,
+      [dir="rtl"] .drawer-primary-list a,
+      [dir="rtl"] .drawer-region {
+        letter-spacing: 0;
+      }
+
+      .drawer-align-start {
+        text-align: start;
+      }
+
+      .drawer-align-end {
+        text-align: end;
+      }
+
+      .honda-drawer-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        overflow: hidden;
+        padding: 0;
+      }
+
+      /* Drawer Header */
+      .drawer-header-row {
+        flex-shrink: 0;
+        background-color: #ffffff;
+        padding: 28px 28px 20px 28px;
+        margin-bottom: 0;
+      }
+
+      .drawer-scroll-content {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        padding: 28px 28px 40px 28px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .drawer-scroll-content::-webkit-scrollbar {
+        display: none;
+      }
+
+      .honda-drawer-right .drawer-scroll-content {
+        padding-bottom: 36px;
+      }
+
+      .drawer-heading {
+        font-size: 12px;
+        font-weight: 700;
+        line-height: 1;
+        letter-spacing: 0.03em;
+        text-transform: uppercase;
+        color: #000000;
+      }
+
+      .drawer-lang {
+        font-size: 13px;
+        font-weight: 500;
+        line-height: 1;
+        color: #000000;
+        text-decoration: none;
+      }
+
+      .drawer-lang:hover,
+      .drawer-lang:focus-visible {
+        opacity: 0.65;
+      }
+
+      .drawer-close {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 2px;
+        margin: 0;
+        line-height: 0;
+        color: #888888;
+        cursor: pointer;
+        transition: opacity 0.2s ease;
+      }
+
+      .drawer-close:hover,
+      .drawer-close:focus-visible {
+        opacity: 0.6;
+        outline: none;
+      }
+
+      .drawer-close svg {
+        display: block;
+        width: 17px;
+        height: 17px;
+      }
+
+      /* Drawer Lists */
+      .drawer-primary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+
+      .drawer-primary-list a {
+        display: inline-block;
+        font-size: 24px;
+        font-weight: 400;
+        line-height: 1.32;
+        color: #000;
+        text-decoration: none;
+        letter-spacing: -0.01em;
+        transition: opacity 0.2s ease;
+      }
+
+      .drawer-primary-list a:hover,
+      .drawer-primary-list a:focus-visible {
+        opacity: 0.6;
+      }
+
+      .drawer-trims-section {
+        margin-top: 34px;
+      }
+
+      .drawer-secondary-section {
+        margin-top: 33px;
+      }
+
+      .drawer-section-label {
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: #595959;
+        margin-bottom: 12px;
+      }
+
+      .drawer-viewed-section .drawer-section-label {
+        margin-bottom: 10px;
+      }
+
+      .drawer-secondary-list {
+        display: flex;
+        flex-direction: column;
+        gap: 10px;
+      }
+
+      .drawer-secondary-list a {
+        display: inline-block;
+        font-size: 18px;
+        font-weight: 400;
+        line-height: 1.3;
+        color: #000000;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .drawer-secondary-list a:hover,
+      .drawer-secondary-list a:focus-visible {
+        opacity: 0.6;
+      }
+
+      .drawer-divider-left {
+        width: 55%;
+        height: 1px;
+        background-color: #ebebeb;
+        margin-block: 30px;
+        margin-inline-start: 0;
+        margin-inline-end: auto;
+      }
+
+      .drawer-divider-right {
+        width: 60%;
+        height: 1.3px;
+        background-color: #ebebeb;
+        margin-block: 30px;
+        margin-inline-start: auto;
+        margin-inline-end: 0;
+      }
+
+      .drawer-small-list {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .honda-drawer-right .drawer-small-list {
+        gap: 7px;
+      }
+
+      .drawer-small-list a {
+        display: inline-block;
+        font-size: 15px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #000000;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .drawer-small-list a:hover,
+      .drawer-small-list a:focus-visible {
+        opacity: 0.6;
+      }
+
+      /* Region Selector */
+      .drawer-region {
+        font-size: 17px;
+        font-weight: 400;
+        line-height: 1;
+        text-transform: uppercase;
+        color: #000000;
+        letter-spacing: 0.02em;
+        transition: opacity 0.2s ease;
+      }
+
+      .drawer-region:hover,
+      .drawer-region:focus-visible {
+        opacity: 0.65;
+      }
+
+      .drawer-globe-svg {
+        display: block;
+        width: 22px;
+        height: 22px;
+        flex-shrink: 0;
+      }
+
+      /* Country Selector Drawer */
+      .honda-drawer-country {
+        z-index: 1050;
+      }
+
+      .country-drawer-body {
+        display: flex;
+        flex-direction: column;
+        height: 100%;
+        padding: 72px 32px 28px 32px;
+      }
+
+      .country-search-wrap {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        border-bottom: 1px solid #d9d9d9;
+        padding-bottom: 12px;
+        margin-bottom: 26px;
+        flex-shrink: 0;
+      }
+
+      .country-search-icon {
+        display: block;
+        width: 14px;
+        height: 14px;
+        color: #7a7a7a;
+        flex-shrink: 0;
+      }
+
+      .country-search-input {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.3;
+        color: #000000;
+        outline: none;
+      }
+
+      .country-search-input::placeholder {
+        color: #8c8c8c;
+      }
+
+      .country-list {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        padding: 0;
+        margin: 0;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .country-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .country-item {
+        appearance: none;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        text-align: start;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #7a7a7a;
+        cursor: pointer;
+        transition: color 0.2s ease;
+      }
+
+      .country-item:hover,
+      .country-item:focus-visible {
+        color: #000000;
+        outline: none;
+      }
+
+      .country-item.active {
+        font-weight: 700;
+        color: #000000;
+      }
+
+      .country-drawer-footer {
+        margin-top: auto;
+        padding-top: 20px;
+        display: flex;
+        justify-content: flex-end;
+        flex-shrink: 0;
+      }
+
+      /*  Category Tabs Bar - Start  */
+      .header-tabs {
+        background-color: #ffffff;
+        border-top: 1px solid #eeeeee;
+        border-bottom: 1px solid #eeeeee;
+      }
+
+      .header-tabs-list {
+        display: flex;
+        flex-wrap: nowrap;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+      }
+
+      .header-tab-item {
+        position: relative;
+        flex: 1 1 0;
+        min-width: 0;
+        background-color: #FFFFFF;
+      }
+
+      .header-tab-item + .header-tab-item {
+        border-inline-start: 1px solid #eeeeee;
+      }
+
+      .header-tab-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 100%;
+        height: 72px;
+        padding: 0 12px;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.2;
+        color: #000000;
+        text-decoration: none;
+        text-align: center;
+        white-space: nowrap;
+        transition: background-color 0.2s ease, color 0.2s ease;
+      }
+
+      .header-tab-link:hover,
+      .header-tab-link:focus-visible {
+        background-color: #fafafa;
+        color: #000000;
+        outline: none;
+      }
+      /*  Category Tabs Bar - End */
+
+      /* Tablet */
+      @media (max-width: 991.98px) {
+        .honda-header {
+          height: 73px;
+        }
+
+        /* Category Tabs - Tablet */
+        .header-tab-link {
+          height: 60px;
+          font-size: 13px;
+        }
+      }
+
+      /* Small Tablet */
+      @media (max-width: 767.98px) {
+        .header-logo img {
+          max-width: 220px;
+        }
+      }
+
+      /* Mobile */
+      @media (max-width: 575.98px) {
+        .honda-header {
+          height: 60px;
+        }
+
+        .header-logo img {
+          max-width: 124px;
+        }
+
+        .header-trigger {
+          font-size: 12px;
+          padding: 6px 0;
+        }
+
+        .header-right {
+          gap: 12px;
+        }
+
+        .header-lang {
+          font-size: 12px;
+        }
+
+        .drawer-header-row {
+          padding: 22px 20px 16px 20px;
+          margin-bottom: 0;
+        }
+
+        .drawer-scroll-content,
+        .honda-drawer-right .drawer-scroll-content {
+          padding: 20px 20px 32px 20px;
+        }
+
+        .country-drawer-body {
+          padding: 52px 22px 24px 22px;
+        }
+
+        .drawer-primary-list a {
+          font-size: 20px;
+        }
+
+        .drawer-secondary-list a {
+          font-size: 14px;
+        }
+
+        /* Category Tabs - Mobile Start */
+        .header-tabs-list {
+          flex-wrap: wrap;
+        }
+
+        .header-tab-item {
+          flex: 1 1 50%;
+        }
+
+        .header-tab-item + .header-tab-item {
+          border-inline-start: 0;
+        }
+
+        .header-tab-item:nth-child(even) {
+          border-inline-start: 1px solid #eeeeee;
+        }
+
+        .header-tab-item:nth-child(n + 3) {
+          border-block-start: 1px solid #eeeeee;
+        }
+
+        .header-tab-link {
+          height: 52px;
+          font-size: 13px;
+          padding: 0 10px;
+        }
+        /* Category Tabs - Mobile End */
+      }
+
+      /* Narrow Mobile */
+      @media (max-width: 379.98px) {
+        .header-logo img {
+          max-width: 108px;
+        }
+
+        .header-right {
+          gap: 10px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="honda-nav-section sticky-top">
+      <div class="top-bar"></div>
+      <header class="honda-header container-space">
+        <div
+          class="d-flex align-items-center justify-content-between position-relative h-100"
+        >
+          <button
+            type="button"
+            class="header-trigger"
+            data-bs-toggle="offcanvas"
+            data-bs-target="#productDrawer"
+            aria-controls="productDrawer"
+          >
+            Honda HR-V
+          </button>
+
+          <a
+            href="#"
+            class="header-logo position-absolute start-50 translate-middle-x d-inline-flex align-items-center text-decoration-none"
+          >
+            <!-- <picture>
+              <source media="(max-width: 575.98px)" srcset="./imgs/small-logo.svg" />
+              <img src="./imgs/logo.svg" alt="Honda" />
+            </picture> -->
+            <img src="./imgs/small-logo.svg" alt="Honda" />
+          </a>
+
+          <div class="header-right d-flex align-items-center">
+            <a href="#" class="header-lang" lang="ar" dir="rtl">العربية</a>
+            <button
+              type="button"
+              class="header-trigger"
+              data-bs-toggle="offcanvas"
+              data-bs-target="#mainMenuDrawer"
+              aria-controls="mainMenuDrawer"
+            >
+              MENU
+            </button>
+          </div>
+        </div>
+      </header>
+      
+    </section>
+    <!-- Category Tabs Bar - Start -->
+    <nav class="header-tabs" aria-label="Product categories">
+        <ul class="header-tabs-list">
+          <li class="header-tab-item">
+            <a href="#automobiles" class="header-tab-link">Automobiles</a>
+          </li>
+          <li class="header-tab-item">
+            <a href="#motorcycles" class="header-tab-link">Motorcycles</a>
+          </li>
+          <li class="header-tab-item">
+            <a href="#power-products" class="header-tab-link">Power Products</a>
+          </li>
+          <li class="header-tab-item">
+            <a href="#marine" class="header-tab-link">Marine</a>
+          </li>
+        </ul>
+      </nav>
+    <!-- Category Tabs Bar - End -->
+    <!-- Left Product Drawer -->
+    <div
+      class="offcanvas offcanvas-start honda-drawer honda-drawer-left"
+      tabindex="-1"
+      id="productDrawer"
+      aria-labelledby="productDrawerLabel"
+    >
+      <div class="honda-drawer-body drawer-align-start">
+        <div
+          class="drawer-header-row d-flex align-items-center justify-content-between"
+        >
+          <span class="drawer-heading" id="productDrawerLabel">HONDA ZR-V</span>
+          <button
+            type="button"
+            class="drawer-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <line x1="2" y1="2" x2="14" y2="14" />
+              <line x1="14" y1="2" x2="2" y2="14" />
+            </svg>
+          </button>
+        </div>
+
+        <nav class="drawer-scroll-content" aria-label="Honda ZR-V sections">
+          <ul class="list-unstyled drawer-primary-list mb-0">
+            <li><a href="#performance">Performance</a></li>
+            <li><a href="#interior">Interior</a></li>
+            <li><a href="#technology">Technology</a></li>
+            <li><a href="#safety">Safety</a></li>
+            <li><a href="#specs-feeds">Specs &amp; Feeds</a></li>
+            <li><a href="#buy-honda-zrv">Buy Honda ZR-V</a></li>
+          </ul>
+
+          <div class="drawer-trims-section">
+            <div class="drawer-section-label">Trims</div>
+            <ul class="list-unstyled drawer-secondary-list mb-0 mt-4">
+              <li><a href="#trim-lx">LX</a></li>
+              <li><a href="#trim-ex">EX</a></li>
+              <li><a href="#trim-apex-edition">Apex Edition</a></li>
+            </ul>
+          </div>
+
+          <div class="drawer-divider-left" aria-hidden="true"></div>
+
+          <ul class="list-unstyled drawer-small-list mb-0">
+            <li><a href="#compare-vehicles">Compare Vehicles</a></li>
+            <li><a href="#configure-buy">Configure &amp; Buy</a></li>
+            <li><a href="#download-brochure">Download Brochure</a></li>
+            <li><a href="#locate-showroom">Locate Showroom</a></li>
+            <li><a href="#offers-promotions">Offers &amp; Promotions</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Right Main Menu Drawer -->
+    <div
+      class="offcanvas offcanvas-end honda-drawer honda-drawer-right"
+      tabindex="-1"
+      id="mainMenuDrawer"
+      aria-labelledby="mainMenuDrawerLabel"
+    >
+      <div class="honda-drawer-body drawer-align-end">
+        <div
+          class="drawer-header-row d-flex align-items-center justify-content-between"
+        >
+          <button
+            type="button"
+            class="drawer-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close menu"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <line x1="2" y1="2" x2="14" y2="14" />
+              <line x1="14" y1="2" x2="2" y2="14" />
+            </svg>
+          </button>
+          <div class="d-flex align-items-center gap-4">
+            <a href="#" class="drawer-lang" lang="ar" dir="rtl">العربية</a>
+            <span class="drawer-heading" id="mainMenuDrawerLabel">MENU</span>
+          </div>
+        </div>
+
+        <nav class="drawer-scroll-content" aria-label="Main navigation">
+          <ul class="list-unstyled drawer-align-end drawer-primary-list mb-0">
+            <li><a href="#automobiles">Automobiles</a></li>
+            <li><a href="#motorcycles">Motorcycles</a></li>
+            <li><a href="#power-products">Power Products</a></li>
+            <li><a href="#honda-marine">Honda Marine</a></li>
+          </ul>
+
+          <div class="drawer-secondary-section">
+            <ul class="list-unstyled drawer-align-end drawer-secondary-list mb-0">
+              <li><a href="#about">About</a></li>
+              <li><a href="#safety-technology">Safety &amp; Technology</a></li>
+              <li>
+                <a href="#offers-promotions-main">Offers &amp; Promotions</a>
+              </li>
+            </ul>
+          </div>
+
+          <div class="drawer-divider-right" aria-hidden="true"></div>
+
+          <div class="drawer-viewed-section drawer-align-end">
+            <div class="drawer-section-label">Previously Viewed</div>
+            <ul class="list-unstyled drawer-align-end drawer-small-list mb-0">
+              <li><a href="#honda-zr-v">Honda Zr-V</a></li>
+              <li><a href="#marine">Marine</a></li>
+              <li><a href="#automobiles-viewed">Automobiles</a></li>
+            </ul>
+          </div>
+
+          <div class="drawer-divider-right" aria-hidden="true"></div>
+
+          <ul class="list-unstyled drawer-align-end drawer-small-list mb-0">
+            <li><a href="#store-locator">Store Locator</a></li>
+            <li><a href="#contact-us">Contact Us</a></li>
+            <li><a href="#linkedin">LinkedIn</a></li>
+            <li><a href="#instagram">Instagram</a></li>
+          </ul>
+
+          <div class="drawer-align-end mt-3">
+            <button
+              type="button"
+              id="openCountryDrawer"
+              class="drawer-region border-0 bg-transparent p-0 d-inline-flex align-items-center gap-2"
+              aria-controls="countryDrawer"
+            >
+              <span id="selectedCountryLabel">UAE</span>
+              <svg
+                class="drawer-globe-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.25"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9.5" />
+                <line x1="2.5" y1="12" x2="21.5" y2="12" />
+                <line x1="12" y1="2.5" x2="12" y2="21.5" />
+                <ellipse cx="12" cy="12" rx="4.6" ry="9.5" />
+                <path d="M4.3 7.5c2.1 1.1 4.8 1.7 7.7 1.7s5.6-.6 7.7-1.7" />
+                <path d="M4.3 16.5c2.1-1.1 4.8-1.7 7.7-1.7s5.6.6 7.7 1.7" />
+              </svg>
+            </button>
+          </div>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Country Selector Drawer -->
+    <div
+      class="offcanvas offcanvas-end honda-drawer honda-drawer-country"
+      tabindex="-1"
+      id="countryDrawer"
+      data-bs-backdrop="false"
+      aria-label="Select country"
+    >
+      <div class="country-drawer-body">
+        <div class="country-search-wrap">
+          <svg
+            class="country-search-icon"
+            viewBox="0 0 16 16"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.3"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <circle cx="7" cy="7" r="5" />
+            <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" />
+          </svg>
+          <input
+            type="text"
+            id="countrySearch"
+            class="country-search-input"
+            placeholder="Search country"
+            aria-label="Search country"
+            autocomplete="off"
+          />
+        </div>
+
+        <ul class="list-unstyled country-list" id="countryList">
+          <li>
+            <button type="button" class="country-item active" aria-current="true">UAE</button>
+          </li>
+          <li><button type="button" class="country-item">Bahrain</button></li>
+          <li><button type="button" class="country-item">Benin</button></li>
+          <li><button type="button" class="country-item">Egypt</button></li>
+          <li><button type="button" class="country-item">Ghana</button></li>
+          <li><button type="button" class="country-item">Jordan</button></li>
+          <li><button type="button" class="country-item">Kuwait</button></li>
+          <li><button type="button" class="country-item">Lebanon</button></li>
+          <li><button type="button" class="country-item">Morocco</button></li>
+          <li><button type="button" class="country-item">Oman</button></li>
+          <li><button type="button" class="country-item">Qatar</button></li>
+          <li><button type="button" class="country-item">Saudi Arabia</button></li>
+          <li><button type="button" class="country-item">Tunisia</button></li>
+        </ul>
+
+        <div class="country-drawer-footer">
+          <button
+            type="button"
+            class="drawer-close"
+            data-bs-dismiss="offcanvas"
+            aria-label="Close country selector"
+          >
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <line x1="2" y1="2" x2="14" y2="14" />
+              <line x1="14" y1="2" x2="2" y2="14" />
+            </svg>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      (() => {
+        const productDrawer = document.getElementById("productDrawer");
+        const mainMenuDrawer = document.getElementById("mainMenuDrawer");
+        const countryDrawer = document.getElementById("countryDrawer");
+        const openCountryBtn = document.getElementById("openCountryDrawer");
+        const countrySearch = document.getElementById("countrySearch");
+        const countryItems = document.querySelectorAll("#countryList .country-item");
+        const selectedCountryLabel = document.getElementById("selectedCountryLabel");
+        const mainDrawers = [productDrawer, mainMenuDrawer];
+
+        const filterCountries = (query) => {
+          const normalized = query.trim().toLowerCase();
+          countryItems.forEach((btn) => {
+            const matches = btn.textContent.toLowerCase().includes(normalized);
+            btn.parentElement.style.display = matches ? "" : "none";
+          });
+        };
+
+        const hideCountryDrawer = () => {
+          const instance = bootstrap.Offcanvas.getInstance(countryDrawer);
+          if (instance) {
+            instance.hide();
+          }
+        };
+
+        mainDrawers.forEach((drawer) => {
+          drawer.addEventListener("show.bs.offcanvas", () => {
+            mainDrawers.forEach((other) => {
+              if (other !== drawer) {
+                const instance = bootstrap.Offcanvas.getInstance(other);
+                if (instance) {
+                  instance.hide();
+                }
+              }
+            });
+            if (drawer === productDrawer) {
+              hideCountryDrawer();
+            }
+          });
+
+          drawer.querySelectorAll("a").forEach((link) => {
+            link.addEventListener("click", () => {
+              const instance = bootstrap.Offcanvas.getInstance(drawer);
+              if (instance) {
+                instance.hide();
+              }
+            });
+          });
+        });
+
+        mainMenuDrawer.addEventListener("hide.bs.offcanvas", hideCountryDrawer);
+
+        openCountryBtn.addEventListener("click", () => {
+          countrySearch.value = "";
+          filterCountries("");
+          bootstrap.Offcanvas.getOrCreateInstance(countryDrawer).show();
+        });
+
+        countrySearch.addEventListener("input", (event) => {
+          filterCountries(event.target.value);
+        });
+
+        countryItems.forEach((btn) => {
+          btn.addEventListener("click", () => {
+            countryItems.forEach((item) => {
+              item.classList.remove("active");
+              item.removeAttribute("aria-current");
+            });
+            btn.classList.add("active");
+            btn.setAttribute("aria-current", "true");
+            selectedCountryLabel.textContent = btn.textContent.trim();
+            hideCountryDrawer();
+          });
+        });
+      })();
+    </script>
+  </body>
+</html>
