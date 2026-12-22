@@ -1,0 +1,925 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Honda Footer</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
+      rel="stylesheet"
+    />
+     <link rel="stylesheet" href="CSS/common-css.css" />
+    <style>
+
+      /* Scoped Footer Typography */
+      .honda-footer {
+        background-color: #ffffff;
+        font-family: var(--honda-font-family);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .honda-footer a,
+      .honda-footer button {
+        font-family: var(--honda-font-family);
+      }
+
+      [dir="rtl"] .honda-footer .footer-top-heading,
+      [dir="rtl"] .honda-footer .footer-section-toggle,
+      [dir="rtl"] .honda-footer .footer-col-heading {
+        letter-spacing: 0;
+      }
+
+      .footer-inner {
+        padding-block: 64px 36px;
+        padding-inline: clamp(20px, 3.8vw, 56px);
+      }
+
+      /* Accordion Toggle Button */
+      .footer-section-toggle {
+        appearance: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        width: 100%;
+        border: 0;
+        background: transparent;
+        padding-block: 0;
+        padding-inline: 0;
+        margin: 0;
+        font-size: 17px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: #000000;
+        text-align: start;
+        cursor: pointer;
+      }
+
+      .footer-section-toggle:focus-visible {
+        outline: 1px solid #111111;
+        outline-offset: 4px;
+      }
+
+      .footer-top-heading {
+        font-size: 28px;
+        font-weight: 400;
+        line-height: 1.15;
+        letter-spacing: -0.02em;
+        color: #000000;
+      }
+
+      /* Red + / − Toggle Icon (mobile only) */
+      .footer-toggle-icon {
+        display: none;
+        width: 16px;
+        height: 16px;
+        color: #d92626;
+        flex-shrink: 0;
+      }
+
+      .footer-toggle-icon .icon-v {
+        transition:
+          opacity 0.2s ease,
+          transform 0.2s ease;
+        transform-origin: center;
+      }
+
+      .footer-section-toggle[aria-expanded="true"] .footer-toggle-icon .icon-v {
+        opacity: 0;
+        transform: scaleY(0);
+      }
+
+      /* Top Row: Automobiles + 3 vehicle sub-columns */
+      .footer-top {
+        display: grid;
+        grid-template-columns: minmax(220px, 44%) 1fr;
+        align-items: start;
+        padding-block-end: 56px;
+        border-block-end: 1px solid #e5e5e5;
+      }
+
+      .footer-vehicle-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: clamp(20px, 2.5vw, 40px);
+        row-gap: 28px;
+      }
+
+      .footer-col-heading {
+        margin: 0;
+        margin-block-end: 16px;
+        font-size: 18px;
+        font-weight: 500;
+        line-height: 1.25;
+        color: #000000;
+        text-align: start;
+      }
+
+      /* Link Lists */
+      .footer-link-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .footer-link-list a {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #000000;
+        text-decoration: none;
+        text-align: start;
+        transition: opacity 0.2s ease;
+      }
+
+      .footer-link-list a:hover,
+      .footer-link-list a:focus-visible {
+        opacity: 0.6;
+        outline: none;
+      }
+
+      /* Main Middle Row: About, Our Products, Discover | spacer | Follow us */
+      .footer-main {
+        padding-block-start: 44px;
+        display: grid;
+        grid-template-columns:
+          minmax(120px, 1fr)
+          minmax(130px, 1fr)
+          minmax(150px, 1fr)
+          minmax(24px, 0.9fr)
+          minmax(350px, 2.35fr);
+        column-gap: clamp(20px, 2.2vw, 36px);
+        align-items: start;
+      }
+
+      .footer-group-follow {
+        grid-column: 5;
+      }
+
+      .footer-group-panel {
+        padding-block-start: 16px;
+      }
+
+      /* Follow us Social Grid */
+      .footer-social-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        column-gap: clamp(14px, 1.8vw, 28px);
+        row-gap: 24px;
+        align-items: start;
+      }
+
+      .footer-social-label {
+        margin: 0;
+        margin-block-end: 12px;
+        font-size: 11px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #595959;
+        text-align: start;
+      }
+
+      .footer-social-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 11px;
+      }
+
+      .footer-social-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.35;
+        color: #000000;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .footer-social-link:hover,
+      .footer-social-link:focus-visible {
+        opacity: 0.6;
+        outline: none;
+      }
+
+      .footer-external-arrow {
+        display: block;
+        width: 9px;
+        height: 9px;
+        color: #d92626;
+        flex-shrink: 0;
+      }
+
+      [dir="rtl"] .footer-external-arrow {
+        transform: scaleX(-1);
+      }
+
+      /* Bottom Row */
+      .footer-bottom {
+        margin-block-start: 84px;
+        display: grid;
+        grid-template-columns: 1fr auto 1fr;
+        align-items: center;
+        gap: 16px;
+      }
+
+      .footer-legal-link {
+        justify-self: start;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #8c8c8c;
+        text-decoration: none;
+        transition: color 0.2s ease;
+      }
+
+      .footer-legal-link:hover,
+      .footer-legal-link:focus-visible {
+        color: #222222;
+        outline: none;
+      }
+
+      .footer-utility-icons {
+        justify-self: center;
+        display: inline-flex;
+        align-items: center;
+        gap: 14px;
+      }
+
+      .footer-icon-link {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: #595959;
+        text-decoration: none;
+        transition: opacity 0.2s ease;
+      }
+
+      .footer-icon-link:hover,
+      .footer-icon-link:focus-visible {
+        opacity: 0.6;
+        outline: none;
+      }
+
+      .footer-icon-svg {
+        display: block;
+        width: 18px;
+        height: 18px;
+      }
+
+      .footer-copyright {
+        justify-self: end;
+        font-size: 11px;
+        font-weight: 500;
+        line-height: 1.35;
+        color: #8c8c8c;
+      }
+
+      /* Desktop: force all sections open & headings static */
+      @media (min-width: 992px) {
+        .footer-section-toggle {
+          pointer-events: none;
+          cursor: default;
+        }
+
+        .footer-collapse {
+          display: block !important;
+          height: auto !important;
+          visibility: visible !important;
+        }
+      }
+
+      /* Compact Laptop (992px - 1199px) */
+      @media (min-width: 992px) and (max-width: 1199.98px) {
+        .footer-top {
+          grid-template-columns: minmax(190px, 34%) 1fr;
+        }
+
+        .footer-main {
+          grid-template-columns:
+            minmax(110px, 1fr)
+            minmax(120px, 1fr)
+            minmax(140px, 1fr)
+            minmax(12px, 0.35fr)
+            minmax(320px, 2.2fr);
+          column-gap: 18px;
+        }
+      }
+
+      /* Tablet & Mobile Accordion (< 992px) */
+      @media (max-width: 991.98px) {
+        .footer-inner {
+          /* padding-block: 24px 36px; */
+          padding-inline: 0;
+        }
+
+        .footer-top {
+          display: block;
+          padding-block-end: 0;
+          border-block-end: 1px solid #ececec;
+        }
+
+        .footer-top-heading,
+        .footer-section-toggle {
+          font-size: 18px;
+          font-weight: 500;
+          letter-spacing: -0.01em;
+          padding-block: 18px;
+          padding-inline: 12px;
+        }
+
+        .footer-section-toggle:focus-visible {
+          outline-offset: -2px;
+        }
+
+        .footer-toggle-icon {
+          display: block;
+        }
+
+        .footer-top-panel {
+          padding: 0;
+        }
+
+        .footer-vehicle-grid {
+          padding-block: 2px 26px;
+          padding-inline: 12px;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 24px;
+          row-gap: 22px;
+        }
+
+        .footer-vehicle-grid > div:nth-child(3) {
+          grid-column: 1 / -1;
+          border-block-start: 1px solid #ececec;
+          padding-block-start: 20px;
+        }
+
+        .footer-col-heading {
+          font-size: 16px;
+          margin-block-end: 16px;
+        }
+
+        .footer-link-list {
+          gap: 14px;
+        }
+
+        .footer-main {
+          display: block;
+          padding-block-start: 0;
+        }
+
+        .footer-group {
+          border-block-end: 1px solid #ececec;
+        }
+
+        .footer-group-panel {
+          padding: 0;
+        }
+
+        .footer-group-panel > .footer-link-list,
+        .footer-group-panel > .footer-social-grid {
+          padding-block: 2px 24px;
+          padding-inline: 12px;
+        }
+
+        .footer-social-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          column-gap: 24px;
+          row-gap: 22px;
+        }
+
+        .footer-bottom {
+          margin-block-start: 36px;
+          padding-inline: 12px;
+          display: grid;
+          grid-template-columns: 1fr auto;
+          grid-template-rows: auto auto;
+          row-gap: 4px;
+          column-gap: 16px;
+          align-items: center;
+        }
+
+        .footer-legal-link {
+          grid-column: 1;
+          grid-row: 1;
+          justify-self: start;
+        }
+
+        .footer-copyright {
+          grid-column: 1;
+          grid-row: 2;
+          justify-self: start;
+        }
+
+        .footer-utility-icons {
+          grid-column: 2;
+          grid-row: 1 / 3;
+          justify-self: end;
+          gap: 14px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <footer class="honda-footer">
+      <div class="footer-inner">
+        <!-- Top Section: Automobiles + Vehicle Columns -->
+        <div class="footer-top">
+          <button
+            type="button"
+            class="footer-section-toggle footer-top-heading "
+            data-bs-toggle="collapse"
+            data-bs-target="#footerAutomobiles"
+            aria-expanded="false"
+            aria-controls="footerAutomobiles"
+          >
+            <span class="ps-0 ps-lg-4">Automobiles</span>
+            <svg
+              class="footer-toggle-icon"
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.2"
+              stroke-linecap="square"
+              aria-hidden="true"
+            >
+              <line x1="2" y1="8" x2="14" y2="8" />
+              <line class="icon-v" x1="8" y1="2" x2="8" y2="14" />
+            </svg>
+          </button>
+
+          <div
+            id="footerAutomobiles"
+            class="collapse footer-collapse footer-top-panel"
+          >
+            <div class="footer-vehicle-grid">
+              <div>
+                <h3 class="footer-col-heading">Cars</h3>
+                <ul class="footer-link-list">
+                  <li><a href="#city">City</a></li>
+                  <li><a href="#civic">Civic</a></li>
+                  <li><a href="#civic-type-r">Civic Type-R</a></li>
+                  <li><a href="#jazz">Jazz</a></li>
+                  <li><a href="#accord">Accord</a></li>
+                  <li><a href="#accord-ehev">Accord E:HEV</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="footer-col-heading">Crossover &amp; SUV</h3>
+                <ul class="footer-link-list">
+                  <li><a href="#cr-v">CR-V</a></li>
+                  <li><a href="#cr-v-ehev">CR-V E:HEV</a></li>
+                  <li><a href="#hr-v">HR-V</a></li>
+                  <li><a href="#zr-v">ZR-V</a></li>
+                  <li><a href="#pilot">Pilot</a></li>
+                </ul>
+              </div>
+
+              <div>
+                <h3 class="footer-col-heading">Minivan</h3>
+                <ul class="footer-link-list">
+                  <li><a href="#odyssey">Odyssey</a></li>
+                </ul>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Middle Section: About, Our Products, Discover, Follow us -->
+        <div class="footer-main">
+          <div class="footer-group">
+            <button
+              type="button"
+              class="footer-section-toggle"
+              data-bs-toggle="collapse"
+              data-bs-target="#footerAbout"
+              aria-expanded="false"
+              aria-controls="footerAbout"
+            >
+              <span>Safety & Technology</span>
+              <svg
+                class="footer-toggle-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="square"
+                aria-hidden="true"
+              >
+                <line x1="2" y1="8" x2="14" y2="8" />
+                <line class="icon-v" x1="8" y1="2" x2="8" y2="14" />
+              </svg>
+            </button>
+            <div
+              id="footerAbout"
+              class="collapse footer-collapse footer-group-panel"
+            >
+              <ul class="footer-link-list">
+                <li><a href="#about-us">About Us</a></li>
+                <li><a href="#honda-heritage">Honda Heritage</a></li>
+                <li><a href="#honda-technology">Honda Technology</a></li>
+                <li><a href="#honda-worldwide">Honda Worldwide</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-group">
+            <button
+              type="button"
+              class="footer-section-toggle"
+              data-bs-toggle="collapse"
+              data-bs-target="#footerProducts"
+              aria-expanded="false"
+              aria-controls="footerProducts"
+            >
+              <span>Our Products</span>
+              <svg
+                class="footer-toggle-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="square"
+                aria-hidden="true"
+              >
+                <line x1="2" y1="8" x2="14" y2="8" />
+                <line class="icon-v" x1="8" y1="2" x2="8" y2="14" />
+              </svg>
+            </button>
+            <div
+              id="footerProducts"
+              class="collapse footer-collapse footer-group-panel"
+            >
+              <ul class="footer-link-list">
+                <li><a href="#automobiles">Automobiles</a></li>
+                <li><a href="#motorcycles">Motorcycles</a></li>
+                <li><a href="#power-products">Power Products</a></li>
+                <li><a href="#honda-marine">Honda Marine</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-group">
+            <button
+              type="button"
+              class="footer-section-toggle"
+              data-bs-toggle="collapse"
+              data-bs-target="#footerDiscover"
+              aria-expanded="false"
+              aria-controls="footerDiscover"
+            >
+              <span>Discover</span>
+              <svg
+                class="footer-toggle-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="square"
+                aria-hidden="true"
+              >
+                <line x1="2" y1="8" x2="14" y2="8" />
+                <line class="icon-v" x1="8" y1="2" x2="8" y2="14" />
+              </svg>
+            </button>
+            <div
+              id="footerDiscover"
+              class="collapse footer-collapse footer-group-panel"
+            >
+              <ul class="footer-link-list">
+                <li><a href="#technology-at-honda">Technology At Honda</a></li>
+                <li><a href="#honda-sensing">Honda Sensing</a></li>
+                <li><a href="#safety-at-honda">Safety At Honda</a></li>
+              </ul>
+            </div>
+          </div>
+
+          <div class="footer-group footer-group-follow">
+            <button
+              type="button"
+              class="footer-section-toggle"
+              data-bs-toggle="collapse"
+              data-bs-target="#footerFollow"
+              aria-expanded="false"
+              aria-controls="footerFollow"
+            >
+              <span>Follow us</span>
+              <svg
+                class="footer-toggle-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.2"
+                stroke-linecap="square"
+                aria-hidden="true"
+              >
+                <line x1="2" y1="8" x2="14" y2="8" />
+                <line class="icon-v" x1="8" y1="2" x2="8" y2="14" />
+              </svg>
+            </button>
+            <div
+              id="footerFollow"
+              class="collapse footer-collapse footer-group-panel"
+            >
+              <div class="footer-social-grid">
+                <div>
+                  <p class="footer-social-label">Honda MENA</p>
+                  <ul class="footer-social-list">
+                    <li>
+                      <a href="#mena-instagram" class="footer-social-link">
+                        <span>Instagram</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#mena-facebook" class="footer-social-link">
+                        <span>Facebook</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#mena-linkedin" class="footer-social-link">
+                        <span>LinkedIn</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#mena-youtube" class="footer-social-link">
+                        <span>Youtube</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="footer-social-label">Honda Racing Corporation</p>
+                  <ul class="footer-social-list">
+                    <li>
+                      <a href="#hrc-facebook" class="footer-social-link">
+                        <span>Facebook</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#hrc-instagram" class="footer-social-link">
+                        <span>Instagram</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#hrc-youtube" class="footer-social-link">
+                        <span>Youtube</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+
+                <div>
+                  <p class="footer-social-label">Honda Racing Global</p>
+                  <ul class="footer-social-list">
+                    <li>
+                      <a href="#hrg-twitter" class="footer-social-link">
+                        <span>Twitter</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#hrg-facebook" class="footer-social-link">
+                        <span>Facebook</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#hrg-instagram" class="footer-social-link">
+                        <span>Instagram</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                    <li>
+                      <a href="#hrg-youtube" class="footer-social-link">
+                        <span>Youtube</span>
+                        <svg
+                          class="footer-external-arrow"
+                          viewBox="0 0 10 10"
+                          fill="none"
+                          stroke="currentColor"
+                          stroke-width="1.35"
+                          stroke-linecap="round"
+                          stroke-linejoin="round"
+                          aria-hidden="true"
+                        >
+                          <line x1="2" y1="8" x2="8" y2="2" />
+                          <polyline points="3.5,2 8,2 8,6.5" />
+                        </svg>
+                      </a>
+                    </li>
+                  </ul>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Bottom Bar -->
+        <div class="footer-bottom">
+          <a href="#privacy-cookies" class="footer-legal-link"
+            >Privacy &amp; Cookies Policy</a
+          >
+
+          <div class="footer-utility-icons">
+            <a
+              href="#locate-showroom"
+              class="footer-icon-link"
+              aria-label="Locate showroom"
+            >
+              <svg
+                class="footer-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <path
+                  d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 1 1 13 0c0 5.4-6.5 11-6.5 11Z"
+                />
+                <circle cx="12" cy="10" r="2.2" />
+              </svg>
+            </a>
+
+            <a
+              href="#region"
+              class="footer-icon-link"
+              aria-label="Select region"
+            >
+              <svg
+                class="footer-icon-svg"
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.3"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="12" cy="12" r="9.5" />
+                <line x1="2.5" y1="12" x2="21.5" y2="12" />
+                <line x1="12" y1="2.5" x2="12" y2="21.5" />
+                <ellipse cx="12" cy="12" rx="4.6" ry="9.5" />
+                <path d="M4.3 7.5c2.1 1.1 4.8 1.7 7.7 1.7s5.6-.6 7.7-1.7" />
+                <path d="M4.3 16.5c2.1-1.1 4.8-1.7 7.7-1.7s5.6.6 7.7 1.7" />
+              </svg>
+            </a>
+          </div>
+
+          <span class="footer-copyright">Honda &copy; All rights reserved</span>
+        </div>
+      </div>
+    </footer>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+  </body>
+</html>

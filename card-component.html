@@ -1,0 +1,623 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Honda Card Components</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/common-css.css" />
+    <style>
+      /* Page Wrapper */
+      .honda-cards-section {
+        padding-block: 28px 28px;
+        overflow-x: clip;
+        font-family: var(--honda-font-family);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+      }
+
+      .honda-cards-section.container-space {
+        padding-inline: 28px;
+      }
+
+      .honda-cards-grid {
+        --bs-gutter-x: 20px;
+        --bs-gutter-y: 20px;
+      }
+
+      /* Base Card Block */
+      .honda-card {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        width: 100%;
+        height: 100%;
+        border-radius: 0;
+        overflow: hidden;
+        box-shadow: none;
+        background-color: #f3f3f3;
+        color: #000000;
+        font-family: var(--honda-font-family);
+        text-align: start;
+        isolation: isolate;
+      }
+
+      .honda-card__content {
+        position: relative;
+        z-index: 2;
+        padding-block: 34px 38px;
+        padding-inline: 36px;
+        background-color: transparent;
+      }
+
+      .honda-card__eyebrow {
+        margin-block: 0 18px;
+        margin-inline: 0;
+        font-size: 12px;
+        font-weight: 400;
+        line-height: 1.3;
+        letter-spacing: 0.01em;
+        color: #000000;
+      }
+
+      .honda-card__title {
+        margin-block: 0 14px;
+        margin-inline: 0;
+        font-size: clamp(22px, 1.9vw, 28px);
+        font-weight: 400;
+        line-height: 1.22;
+        letter-spacing: 0;
+        color: #000000;
+        max-width: 720px;
+      }
+
+      .honda-card__description {
+        margin: 0;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1.5;
+        letter-spacing: 0.01em;
+        color: #000000;
+        max-width: 560px;
+      }
+
+      .honda-card__title:last-child {
+        margin-block-end: 0;
+      }
+
+      /* Media Container */
+      .honda-card__media {
+        position: relative;
+        width: 100%;
+        overflow: hidden;
+        background-color: #1a1a1a;
+      }
+
+      .honda-card__img {
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center var(--honda-img-pos-y, 50%);
+      }
+
+      /* --------------------------------------------------------------------------
+         THEME MODIFIERS
+         -------------------------------------------------------------------------- */
+      .honda-card--light {
+        background-color: #f3f3f3;
+      }
+
+      .honda-card--light .honda-card__eyebrow {
+        color: #000000;
+      }
+
+      .honda-card--light .honda-card__title {
+        color: #000000;
+      }
+
+      .honda-card--light .honda-card__description {
+        color: #000000;
+      }
+
+      .honda-card--dark {
+        background-color: #000000;
+      }
+
+      .honda-card--dark .honda-card__eyebrow {
+        color: #ffffff;
+      }
+
+      .honda-card--dark .honda-card__title {
+        color: #ffffff;
+      }
+
+      .honda-card--dark .honda-card__description {
+        color: #ffffff;
+      }
+
+      .honda-card--white {
+        background-color: #ffffff;
+      }
+
+      .honda-card--white .honda-card__eyebrow {
+        color: #000000;
+      }
+
+      .honda-card--white .honda-card__title {
+        color: #000000;
+      }
+
+      .honda-card--white .honda-card__description {
+        color: #000000;
+      }
+
+      /* --------------------------------------------------------------------------
+         VARIANT 1: TEXT-ONLY (.honda-card--text-only)
+         -------------------------------------------------------------------------- */
+      .honda-card--text-only .honda-card__content {
+        flex: 1 1 auto;
+        padding-block: 34px 40px;
+        padding-inline: 36px;
+      }
+
+      .honda-card--text-only.honda-card--half {
+        min-height: 295px;
+      }
+
+      .honda-card--text-only.honda-card--full {
+        min-height: 260px;
+      }
+
+      /* VARIANT 2: SPLIT — TOP TEXT BAND + BOTTOM EDGE-TO-EDGE IMAGE */
+      .honda-card--split {
+        display: flex;
+        flex-direction: column;
+      }
+
+      .honda-card--split .honda-card__content {
+        flex: 1 0 auto;
+        padding-block: 32px 28px;
+        padding-inline: 36px;
+      }
+
+      .honda-card--split .honda-card__media {
+        flex: 0 0 auto;
+        margin-block-start: auto;
+      }
+
+      .honda-card--split.honda-card--half .honda-card__content {
+        min-height: 184px;
+      }
+
+      .honda-card--split.honda-card--half .honda-card__media {
+        height: 186px;
+      }
+
+      .honda-card--split.honda-card--full .honda-card__content {
+        min-height: 206px;
+        padding-block: 40px 32px;
+        padding-inline: 40px;
+      }
+
+      .honda-card--split.honda-card--full .honda-card__media {
+        height: clamp(220px, 19vw, 270px);
+      }
+
+      .honda-card--split.honda-card--light .honda-card__content {
+        background-color: #f3f3f3;
+      }
+
+      .honda-card--split.honda-card--dark .honda-card__content {
+        background-color: #000000;
+      }
+
+      .honda-card--split.honda-card--white .honda-card__content {
+        background-color: #ffffff;
+      }
+
+      /* --------------------------------------------------------------------------
+         VARIANT 3: FULL-BLEED IMAGE OVERLAY (.honda-card--overlay)
+         -------------------------------------------------------------------------- */
+      .honda-card--overlay {
+        background-color: #111111;
+      }
+
+      .honda-card--overlay.honda-card--half {
+        min-height: 370px;
+      }
+
+      .honda-card--overlay.honda-card--full {
+        height: clamp(360px, 33vw, 476px);
+      }
+
+      .honda-card--overlay .honda-card__media {
+        position: absolute;
+        inset: 0;
+        height: 100%;
+        width: 100%;
+        z-index: 0;
+      }
+
+      .honda-card--overlay .honda-card__content {
+        position: relative;
+        z-index: 2;
+        padding-block: 38px 36px;
+        padding-inline: 40px;
+        background-color: transparent;
+      }
+
+      /* Overlay always uses high-contrast light text regardless of base theme */
+      .honda-card--overlay .honda-card__eyebrow {
+        color: rgba(255, 255, 255, 0.82);
+      }
+
+      .honda-card--overlay .honda-card__title {
+        color: #ffffff;
+      }
+
+      .honda-card--overlay .honda-card__description {
+        color: rgba(255, 255, 255, 0.88);
+      }
+
+      /* Dark Overlay Layer */
+      .honda-card__overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.4);
+      }
+
+      /* --------------------------------------------------------------------------
+         RTL SUPPORT
+         -------------------------------------------------------------------------- */
+      [dir="rtl"] .honda-card__eyebrow,
+      [dir="rtl"] .honda-card__title,
+      [dir="rtl"] .honda-card__description {
+        letter-spacing: 0;
+      }
+
+      /* --------------------------------------------------------------------------
+         RESPONSIVE BREAKPOINTS
+         -------------------------------------------------------------------------- */
+      @media (max-width: 991.98px) {
+        .honda-card--text-only.honda-card--half,
+        .honda-card--text-only.honda-card--full {
+          min-height: 230px;
+        }
+
+        .honda-card--overlay.honda-card--full {
+          height: clamp(300px, 46vw, 400px);
+        }
+
+        .honda-card--overlay.honda-card--half {
+          min-height: 300px;
+        }
+
+        .honda-card--split.honda-card--half .honda-card__content,
+        .honda-card--split.honda-card--full .honda-card__content {
+          min-height: 170px;
+        }
+
+        .honda-card--split.honda-card--half .honda-card__media,
+        .honda-card--split.honda-card--full .honda-card__media {
+          height: clamp(190px, 32vw, 250px);
+        }
+      }
+
+      @media (max-width: 575.98px) {
+        .honda-cards-grid {
+          --bs-gutter-x: 14px;
+          --bs-gutter-y: 14px;
+        }
+
+        .honda-cards-section.container-space {
+          padding-block: 16px 32px;
+          padding-inline: 14px;
+        }
+
+        .honda-card__content,
+        .honda-card--text-only .honda-card__content,
+        .honda-card--split .honda-card__content,
+        .honda-card--split.honda-card--full .honda-card__content,
+        .honda-card--overlay .honda-card__content {
+          padding-block: 24px 26px;
+          padding-inline: 20px;
+        }
+
+        .honda-card__eyebrow {
+          font-size: 11px;
+          margin-block-end: 12px;
+        }
+
+        .honda-card__title {
+          font-size: 21px;
+          margin-block-end: 10px;
+        }
+
+        .honda-card__description {
+          font-size: 13px;
+        }
+
+        .honda-card--text-only.honda-card--half,
+        .honda-card--text-only.honda-card--full {
+          min-height: 200px;
+        }
+
+        .honda-card--overlay.honda-card--full,
+        .honda-card--overlay.honda-card--half {
+          height: auto;
+          min-height: 310px;
+        }
+
+        .honda-card--split.honda-card--half .honda-card__media,
+        .honda-card--split.honda-card--full .honda-card__media {
+          height: 185px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="honda-cards-section container-space">
+      <div class="row honda-cards-grid">
+        <!-- ROW 1 LEFT: Text-Only Light (Half) -->
+        <div class="col-12 col-lg-6">
+          <article
+            class="honda-card honda-card--text-only honda-card--light honda-card--half"
+          >
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Our goal</p>
+              <h2 class="honda-card__title">
+                Driving toward carbon neutrality
+              </h2>
+              <p class="honda-card__description">
+                Advancing clean mobility and sustainable practices across
+                vehicles, operations, and manufacturing worldwide.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 1 RIGHT: Text-Only Dark (Half) -->
+        <div class="col-12 col-lg-6">
+          <article
+            class="honda-card honda-card--text-only honda-card--dark honda-card--half"
+          >
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Innovation</p>
+              <h2 class="honda-card__title">
+                Engineering the next generation of mobility
+              </h2>
+              <p class="honda-card__description">
+                Combining intelligent safety systems, electrified powertrains,
+                and human-centered design to shape the future of movement.
+              </p>
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 2 LEFT: Split Light (Half) -->
+        <div class="col-12 col-lg-6">
+          <article
+            class="honda-card honda-card--split honda-card--light honda-card--half"
+          >
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Our goal</p>
+              <h2 class="honda-card__title">
+                Driving toward carbon neutrality
+              </h2>
+              <p class="honda-card__description">
+                Advancing clean mobility and sustainable practices across
+                vehicles, operations, and manufacturing worldwide.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/carbon-forest.jpg"
+                alt="Dense lush green forest woodland canopy in natural daylight"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 75%"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 2 RIGHT: Split Dark (Half) -->
+        <div class="col-12 col-lg-6">
+          <article
+            class="honda-card honda-card--split honda-card--dark honda-card--half"
+          >
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Innovation</p>
+              <h2 class="honda-card__title">
+                Engineering the next generation of mobility
+              </h2>
+              <p class="honda-card__description">
+                Combining intelligent safety systems, electrified powertrains,
+                and human-centered design to shape the future of movement.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/honda-steering.jpg"
+                alt="Close-up of a Honda steering wheel emblem and driver controls"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 56%"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 3: Overlay Full — Aerial Bridge -->
+        <div class="col-12">
+          <article class="honda-card honda-card--overlay honda-card--full">
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Global presence</p>
+              <h2 class="honda-card__title">
+                Strengthening mobility across key markets
+              </h2>
+              <p class="honda-card__description">
+                Honda operates across diverse regions, adapting vehicles and
+                mobility solutions to meet local driving needs.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/aerial-bridge.jpg"
+                alt="Aerial view of a concrete coastal highway bridge spanning deep teal water"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 50%"
+                loading="lazy"
+              />
+            </div>
+            <div class="honda-card__overlay" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <!-- ROW 4: Overlay Full — Desert Convoy -->
+        <div class="col-12">
+          <article class="honda-card honda-card--overlay honda-card--full">
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Global presence</p>
+              <h2 class="honda-card__title">
+                Strengthening mobility across key markets
+              </h2>
+              <p class="honda-card__description">
+                Honda operates across diverse regions, adapting vehicles and
+                mobility solutions to meet local driving needs.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/desert-convoy.jpg"
+                alt="Five modern SUVs and sedans driving across an arid desert plain kicking up dust"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 62%"
+                loading="lazy"
+              />
+            </div>
+            <div class="honda-card__overlay" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <!-- ROW 5: Overlay Full — Canyon SUV -->
+        <div class="col-12">
+          <article class="honda-card honda-card--overlay honda-card--full">
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Global presence</p>
+              <h2 class="honda-card__title">
+                Strengthening mobility across key markets
+              </h2>
+              <p class="honda-card__description">
+                Honda operates across diverse regions, adapting vehicles and
+                mobility solutions to meet local driving needs.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/canyon-suv.jpg"
+                alt="Dark charcoal SUV parked atop a sunlit desert canyon cliff edge"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 54%"
+                loading="lazy"
+              />
+            </div>
+            <div class="honda-card__overlay" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <!-- ROW 6: Overlay Full — Desert Lineup -->
+        <div class="col-12">
+          <article class="honda-card honda-card--overlay honda-card--full">
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Global presence</p>
+              <h2 class="honda-card__title">
+                Strengthening mobility across key markets
+              </h2>
+              <p class="honda-card__description">
+                Honda operates across diverse regions, adapting vehicles and
+                mobility solutions to meet local driving needs.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/desert-lineup.jpg"
+                alt="Lineup of four vehicles across a desert plain beneath sunlit jagged mountains"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 88%"
+                loading="lazy"
+              />
+            </div>
+            <div class="honda-card__overlay" aria-hidden="true"></div>
+          </article>
+        </div>
+
+        <!-- ROW 7: Split Dark Full — Aerial Bridge -->
+        <div class="col-12">
+          <article
+            class="honda-card honda-card--split honda-card--dark honda-card--full"
+          >
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Global presence</p>
+              <h2 class="honda-card__title">
+                Strengthening mobility across key markets
+              </h2>
+              <p class="honda-card__description">
+                Honda operates across diverse regions, adapting vehicles and
+                mobility solutions to meet local driving needs.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/aerial-bridge.jpg"
+                alt="Aerial view of a concrete coastal highway bridge spanning deep teal water"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 50%"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+
+        <!-- ROW 8: Split White Full — Aerial Bridge -->
+        <div class="col-12">
+          <article
+            class="honda-card honda-card--split honda-card--white honda-card--full"
+          >
+            <div class="honda-card__content">
+              <p class="honda-card__eyebrow">Global presence</p>
+              <h2 class="honda-card__title">
+                Strengthening mobility across key markets
+              </h2>
+              <p class="honda-card__description">
+                Honda operates across diverse regions, adapting vehicles and
+                mobility solutions to meet local driving needs.
+              </p>
+            </div>
+            <div class="honda-card__media">
+              <img
+                src="./imgs/cards/aerial-bridge.jpg"
+                alt="Aerial view of a concrete coastal highway bridge spanning deep teal water"
+                class="honda-card__img"
+                style="--honda-img-pos-y: 50%"
+                loading="lazy"
+              />
+            </div>
+          </article>
+        </div>
+      </div>
+    </main>
+  </body>
+</html>
