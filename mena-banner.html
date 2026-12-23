@@ -1,0 +1,834 @@
+<!doctype html>
+<html lang="en" dir="ltr">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Honda MENA Banner</title>
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+      integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH"
+      crossorigin="anonymous"
+    />
+    <link
+      href="https://fonts.cdnfonts.com/css/neue-haas-grotesk-display-pro"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="CSS/common-css.css" />
+    <style>
+      .mena-banner {
+        position: relative;
+        width: 100%;
+        height: clamp(500px, 44.8vw, 680px);
+        font-family: var(--honda-font-family);
+        -webkit-font-smoothing: antialiased;
+        -moz-osx-font-smoothing: grayscale;
+        overflow-x: clip;
+        isolation: isolate;
+      }
+
+      .mena-banner a,
+      .mena-banner button {
+        font-family: var(--honda-font-family);
+      }
+
+  
+      .mena-banner-media {
+        position: absolute;
+        inset: 0;
+        z-index: 0;
+        overflow: hidden;
+        container-type: size;
+        background-color: #000000;
+      }
+
+      .mena-banner-media picture {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
+
+      .mena-banner-img {
+        position: absolute;
+        inset: 0;
+        display: block;
+        width: 100%;
+        height: 100%;
+        object-fit: cover;
+        object-position: center 42%;
+        user-select: none;
+        -webkit-user-drag: none;
+      }
+
+      .mena-banner-iframe {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        width: max(100cqw, calc(100cqh * 16 / 9));
+        height: max(100cqh, calc(100cqw * 9 / 16));
+        border: 0;
+        pointer-events: none;
+      }
+
+      .mena-banner-overlay {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background-color: rgba(0, 0, 0, 0.2);
+      }
+
+      .mena-banner-scrim {
+        position: absolute;
+        inset: 0;
+        z-index: 1;
+        pointer-events: none;
+        background:
+          linear-gradient(
+            to top,
+            rgba(0, 0, 0, 0.86) 0%,
+            rgba(0, 0, 0, 0.48) 22%,
+            rgba(0, 0, 0, 0.14) 45%,
+            rgba(0, 0, 0, 0) 65%
+          ),
+          linear-gradient(
+            to right,
+            rgba(0, 0, 0, 0.45) 0%,
+            rgba(0, 0, 0, 0) 32%
+          );
+      }
+      .mena-banner-inner {
+        position: relative;
+        z-index: 2;
+        width: 100%;
+        height: 100%;
+        padding-inline: 28px;
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        grid-template-rows: 1fr auto minmax(98px, auto);
+        align-items: center;
+      }
+
+      .mena-banner-divider {
+        grid-column: 1 / -1;
+        grid-row: 2;
+        width: 100%;
+        height: 1px;
+        background-color: rgba(255, 255, 255, 0.34);
+      }
+
+      /* Primary CTA: Explore Honda -> */
+      .mena-banner-cta {
+        grid-column: 1;
+        grid-row: 3;
+        justify-self: start;
+        display: inline-flex;
+        align-items: center;
+        gap: 16px;
+        padding-block: 24px 28px;
+        color: #ffffff;
+        font-size: clamp(30px, 3.05vw, 44px);
+        font-weight: 300;
+        line-height: 1.1;
+        letter-spacing: -0.015em;
+        text-decoration: none;
+        white-space: nowrap;
+        transition: opacity 0.2s ease;
+      }
+
+      .mena-banner-cta:hover,
+      .mena-banner-cta:focus-visible {
+        color: #ffffff;
+        opacity: 0.92;
+        outline: none;
+      }
+
+      .mena-banner-cta:focus-visible {
+        outline: 1px solid rgba(255, 255, 255, 0.6);
+        outline-offset: 6px;
+      }
+
+      .mena-banner-arrow {
+        display: block;
+        width: clamp(20px, 1.8vw, 26px);
+        height: clamp(12px, 1.1vw, 16px);
+        color: #d92626;
+        flex-shrink: 0;
+        transition: transform 0.25s ease;
+      }
+
+      .mena-banner-cta:hover .mena-banner-arrow,
+      .mena-banner-cta:focus-visible .mena-banner-arrow {
+        transform: translateX(4px);
+      }
+
+      /* Country Selector Dropup */
+      .mena-banner-country {
+        grid-column: 2;
+        grid-row: 3;
+        justify-self: end;
+        align-self: stretch;
+        display: flex;
+        align-items: center;
+        position: relative;
+        width: clamp(280px, 23.5vw, 338px);
+      }
+
+      .mena-banner-country-trigger {
+        appearance: none;
+        width: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 10px 0;
+        margin: 0;
+        border: 0;
+        background: transparent;
+        color: #ffffff;
+        cursor: pointer;
+        text-align: start;
+        transition: opacity 0.2s ease;
+      }
+
+      .mena-banner-country-trigger:hover {
+        opacity: 0.85;
+      }
+
+      .mena-banner-country-trigger:focus-visible {
+        outline: 1px solid rgba(255, 255, 255, 0.6);
+        outline-offset: 4px;
+      }
+
+      .mena-banner-country-meta {
+        display: inline-flex;
+        align-items: center;
+        gap: 18px;
+        min-width: 0;
+      }
+
+      .mena-banner-country-label {
+        font-size: 11.5px;
+        font-weight: 400;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+        color: rgba(255, 255, 255, 0.72);
+        white-space: nowrap;
+      }
+
+      .mena-banner-country-current {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        min-width: 0;
+      }
+
+      .mena-banner-globe {
+        display: block;
+        width: 14px;
+        height: 14px;
+        color: #ffffff;
+        flex-shrink: 0;
+      }
+
+      .mena-banner-country-value {
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.02em;
+        text-transform: uppercase;
+        color: #ffffff;
+        white-space: nowrap;
+      }
+
+      .mena-banner-country-chevron {
+        display: block;
+        width: 11px;
+        height: 7px;
+        color: rgba(255, 255, 255, 0.85);
+        flex-shrink: 0;
+        transition: transform 0.2s ease;
+      }
+
+      .mena-banner-country-trigger[aria-expanded="true"]
+        .mena-banner-country-chevron {
+        transform: rotate(180deg);
+      }
+
+      /* White Country Selector Popup */
+      .mena-banner-country-panel {
+        position: absolute;
+        bottom: 100%;
+        inset-inline-end: 0;
+        width: 100%;
+        max-height: min(465px, calc(100dvh - 120px));
+        display: flex;
+        flex-direction: column;
+        background-color: #ffffff;
+        color: #000000;
+        border-radius: 0;
+        padding: 20px 20px 22px 20px;
+        box-shadow: 0 12px 36px rgba(0, 0, 0, 0.28);
+        z-index: 20;
+      }
+
+      .mena-banner-country-panel[hidden] {
+        display: none;
+      }
+
+      .mena-banner-country-search {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        padding-bottom: 12px;
+        margin-bottom: 16px;
+        border-bottom: 1px solid #e3e3e3;
+        flex-shrink: 0;
+      }
+
+      .mena-banner-search-icon {
+        display: block;
+        width: 13px;
+        height: 13px;
+        color: #8c8c8c;
+        flex-shrink: 0;
+      }
+
+      .mena-banner-search-input {
+        width: 100%;
+        border: 0;
+        background: transparent;
+        padding: 0;
+        font-family: var(--honda-font-family);
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.3;
+        color: #000000;
+        outline: none;
+      }
+
+      .mena-banner-search-input::placeholder {
+        color: #8c8c8c;
+      }
+
+      .mena-banner-country-list {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        flex-direction: column;
+        gap: 9px;
+        scrollbar-width: none;
+        -ms-overflow-style: none;
+      }
+
+      .mena-banner-country-list::-webkit-scrollbar {
+        display: none;
+      }
+
+      .mena-banner-country-option {
+        appearance: none;
+        width: 100%;
+        display: block;
+        padding: 1px 0;
+        border: 0;
+        background: transparent;
+        color: #767676;
+        font-size: 13px;
+        font-weight: 400;
+        line-height: 1.35;
+        text-align: start;
+        cursor: pointer;
+        transition: color 0.15s ease;
+      }
+
+      .mena-banner-country-option:hover {
+        color: #000000;
+      }
+
+      .mena-banner-country-option:focus-visible {
+        color: #000000;
+        outline: 1px solid #000000;
+        outline-offset: 2px;
+      }
+
+      .mena-banner-country-option.is-active {
+        color: #000000;
+        font-weight: 700;
+      }
+
+      /* RTL Support */
+      [dir="rtl"] .mena-banner-cta,
+      [dir="rtl"] .mena-banner-country-label,
+      [dir="rtl"] .mena-banner-country-value {
+        letter-spacing: 0;
+      }
+
+      [dir="rtl"] .mena-banner-search-input {
+        font-family: var(--honda-font-family);
+      }
+
+      [dir="rtl"] .mena-banner-arrow {
+        transform: scaleX(-1);
+      }
+
+      [dir="rtl"] .mena-banner-cta:hover .mena-banner-arrow,
+      [dir="rtl"] .mena-banner-cta:focus-visible .mena-banner-arrow {
+        transform: scaleX(-1) translateX(4px);
+      }
+
+      /* Mobile Layout (<= 767.98px) */
+      @media (max-width: 767.98px) {
+        .mena-banner {
+          height: clamp(500px, 144vw, 590px);
+        }
+
+        .mena-banner-img {
+          object-position: center 48%;
+        }
+
+        .mena-banner-scrim {
+          background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.92) 0%,
+            rgba(0, 0, 0, 0.25) 24%,
+            rgba(0, 0, 0, 0.18) 74%,
+            rgba(0, 0, 0, 0.95) 100%
+          );
+        }
+
+        .mena-banner-inner {
+          padding-inline: 20px;
+          grid-template-columns: 1fr;
+          grid-template-rows: auto 1fr auto auto;
+        }
+
+        .mena-banner-cta {
+          grid-column: 1;
+          grid-row: 1;
+          justify-self: start;
+          align-self: start;
+          padding-block: 34px 0;
+          font-size: 24px;
+          gap: 12px;
+        }
+
+        .mena-banner-arrow {
+          width: 20px;
+          height: 12px;
+        }
+
+        .mena-banner-divider {
+          grid-column: 1;
+          grid-row: 3;
+          background-color: rgba(255, 255, 255, 0.25);
+        }
+
+        .mena-banner-country {
+          grid-column: 1;
+          grid-row: 4;
+          justify-self: stretch;
+          align-self: stretch;
+          display: flex;
+          align-items: center;
+          width: 100%;
+        }
+
+        .mena-banner-country-trigger {
+          min-height: 60px;
+          padding-block: 16px;
+        }
+
+        .mena-banner-country-meta {
+          gap: 16px;
+        }
+
+        .mena-banner-country-label {
+          font-size: 11px;
+        }
+
+        .mena-banner-country-value {
+          font-size: 11.5px;
+        }
+
+        .mena-banner-country-panel {
+          bottom: 100%;
+          width: 100%;
+          min-height: min(454px, calc(100dvh - 80px));
+          max-height: min(470px, calc(100dvh - 80px));
+          padding: 20px 18px 22px 18px;
+        }
+
+        .mena-banner-country-list {
+          gap: 9px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <section class="mena-banner" aria-label="Explore Honda">
+      <div class="mena-banner-media">
+        <img
+          class="mena-banner-img"
+          src="./imgs/banner/mena-banner-desktop.png"
+          alt="Honda motorcycle rear tail fairing illuminated in dark studio lighting"
+        />
+        <!-- <iframe
+          class="mena-banner-iframe"
+          src="https://www.youtube.com/embed/-Sb7Y7hmO_0?autoplay=1&mute=1&loop=1&controls=0&playsinline=1&rel=0&playlist=-Sb7Y7hmO_0"
+          title="Honda background video"
+          allow="autoplay; fullscreen; picture-in-picture"
+          referrerpolicy="strict-origin-when-cross-origin"
+          tabindex="-1"
+          aria-hidden="true"
+        ></iframe> -->
+       
+        <!-- this is for overlay "mena-banner-overlay" that you need to make it dynamic component-->
+        <div class="mena-banner-overlay" aria-hidden="true"></div>
+
+        <div class="mena-banner-scrim" aria-hidden="true"></div>
+      </div>
+
+      <div class="mena-banner-inner">
+        <a href="#explore-honda" class="mena-banner-cta">
+          <span>Explore Honda</span>
+          <svg
+            class="mena-banner-arrow"
+            viewBox="0 0 26 14"
+            fill="none"
+            stroke="currentColor"
+            stroke-width="1.35"
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            aria-hidden="true"
+          >
+            <line x1="1" y1="7" x2="24.5" y2="7" />
+            <polyline points="19,1.5 24.5,7 19,12.5" />
+          </svg>
+        </a>
+
+        <div class="mena-banner-divider" aria-hidden="true"></div>
+
+        <div class="mena-banner-country">
+          <button
+            type="button"
+            class="mena-banner-country-trigger"
+            id="menaCountryTrigger"
+            aria-expanded="false"
+            aria-haspopup="dialog"
+            aria-controls="menaCountryMenu"
+          >
+            <span class="mena-banner-country-meta">
+              <span class="mena-banner-country-label">SELECT COUNTRY</span>
+              <span class="mena-banner-country-current">
+                <svg
+                  class="mena-banner-globe"
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="1.6"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  aria-hidden="true"
+                >
+                  <circle cx="12" cy="12" r="9.5" />
+                  <line x1="2.5" y1="12" x2="21.5" y2="12" />
+                  <line x1="12" y1="2.5" x2="12" y2="21.5" />
+                  <ellipse cx="12" cy="12" rx="4.6" ry="9.5" />
+                </svg>
+                <span id="menaSelectedCountry" class="mena-banner-country-value"
+                  >UAE</span
+                >
+              </span>
+            </span>
+            <svg
+              class="mena-banner-country-chevron"
+              viewBox="0 0 11 7"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.3"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <polyline points="1,6 5.5,1.5 10,6" />
+            </svg>
+          </button>
+
+          <div
+            class="mena-banner-country-panel"
+            id="menaCountryMenu"
+            role="dialog"
+            aria-label="Select country"
+            hidden
+          >
+            <div class="mena-banner-country-search">
+              <svg
+                class="mena-banner-search-icon"
+                viewBox="0 0 16 16"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.4"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <circle cx="7" cy="7" r="5" />
+                <line x1="10.8" y1="10.8" x2="14.5" y2="14.5" />
+              </svg>
+              <input
+                type="text"
+                id="menaCountrySearch"
+                class="mena-banner-search-input"
+                placeholder="Search country / اختر الدولة"
+                aria-label="Search country"
+                autocomplete="off"
+              />
+            </div>
+
+            <ul
+              class="mena-banner-country-list"
+              id="menaCountryList"
+              role="listbox"
+              aria-label="Countries"
+            >
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option is-active"
+                  role="option"
+                  aria-selected="true"
+                  data-country="UAE"
+                >
+                  UAE
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Bahrain"
+                >
+                  Bahrain
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Benin"
+                >
+                  Benin
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Egypt"
+                >
+                  Egypt
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Ghana"
+                >
+                  Ghana
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Jordan"
+                >
+                  Jordan
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Kuwait"
+                >
+                  Kuwait
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Lebanon"
+                >
+                  Lebanon
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Morocco"
+                >
+                  Morocco
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Oman"
+                >
+                  Oman
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Qatar"
+                >
+                  Qatar
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Saudi Arabia"
+                >
+                  Saudi Arabia
+                </button>
+              </li>
+              <li role="none">
+                <button
+                  type="button"
+                  class="mena-banner-country-option"
+                  role="option"
+                  aria-selected="false"
+                  data-country="Tunisia"
+                >
+                  Tunisia
+                </button>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <script
+      src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+      integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz"
+      crossorigin="anonymous"
+    ></script>
+    <script>
+      (() => {
+        const container = document.querySelector(".mena-banner-country");
+        const trigger = document.getElementById("menaCountryTrigger");
+        const menu = document.getElementById("menaCountryMenu");
+        const countryList = document.getElementById("menaCountryList");
+        const options = Array.from(
+          countryList.querySelectorAll(".mena-banner-country-option"),
+        );
+
+        const isOpen = () => trigger.getAttribute("aria-expanded") === "true";
+
+        const setMenuOpen = (open, restoreFocus = false) => {
+          trigger.setAttribute("aria-expanded", String(open));
+          menu.hidden = !open;
+
+          if (open) {
+            const activeOption =
+              options.find((item) => item.classList.contains("is-active")) ||
+              options[0];
+            if (activeOption) {
+              activeOption.focus();
+            }
+          } else if (restoreFocus) {
+            trigger.focus();
+          }
+        };
+
+        trigger.addEventListener("click", () => {
+          setMenuOpen(!isOpen());
+        });
+
+        trigger.addEventListener("keydown", (event) => {
+          if (event.key === "ArrowUp" || event.key === "ArrowDown") {
+            event.preventDefault();
+            setMenuOpen(true);
+          } else if (event.key === "Escape" && isOpen()) {
+            event.preventDefault();
+            setMenuOpen(false, true);
+          }
+        });
+
+        countryList.addEventListener("keydown", (event) => {
+          const currentIndex = options.indexOf(document.activeElement);
+
+          if (event.key === "ArrowDown") {
+            event.preventDefault();
+            if (options.length > 0) {
+              options[(currentIndex + 1) % options.length].focus();
+            }
+          } else if (event.key === "ArrowUp") {
+            event.preventDefault();
+            if (options.length > 0) {
+              options[
+                (currentIndex - 1 + options.length) % options.length
+              ].focus();
+            }
+          } else if (event.key === "Home") {
+            event.preventDefault();
+            if (options.length > 0) {
+              options[0].focus();
+            }
+          } else if (event.key === "End") {
+            event.preventDefault();
+            if (options.length > 0) {
+              options[options.length - 1].focus();
+            }
+          } else if (event.key === "Escape") {
+            event.preventDefault();
+            setMenuOpen(false, true);
+          }
+        });
+
+        document.addEventListener("click", (event) => {
+          if (isOpen() && !container.contains(event.target)) {
+            setMenuOpen(false);
+          }
+        });
+      })();
+    </script>
+  </body>
+</html>
